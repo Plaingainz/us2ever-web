@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.us2ever.app",
+      "sha256_cert_fingerprints": [
+        "06:ED:AC:6A:FB:44:30:7F:2A:98:AF:0A:4D:04:35:56:92:9D:6B:B8:AA:D8:0B:9F:3C:52:29:38:06:83:B4:95",
+        "F5:BF:9A:2A:4C:7A:CD:7C:8C:39:FF:9B:CB:BD:BE:97:95:C5:5C:D1:40:59:E7:A8:1B:2A:1C:E2:24:7F:FD:09"
+      ]
+    }
+  }
+]

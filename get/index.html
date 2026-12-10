@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Us2Ever – last ned appen</title>
+<meta name="description" content="Us2Ever er en app for dere to: dagens spørsmål, felles kalender, minner, nedtellinger og spill for par. Last ned for iPhone og Android.">
+<meta property="og:title" content="Us2Ever – app for dere to">
+<meta property="og:description" content="Dagens spørsmål, felles kalender, minner og spill for par.">
+<meta property="og:image" content="https://us2ever.com/logo.png">
+<meta property="og:url" content="https://us2ever.com/get">
+<meta name="theme-color" content="#FFF5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211519" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/logo.png">
+<link rel="canonical" href="https://us2ever.com/get">
+<script>
+  // ---------------------------------------------------------------------------------------------
+  // Butikklenker. ANDROID_URL står tom til Google har godkjent appen (bygg 3). Sett den da til:
+  //   https://play.google.com/store/apps/details?id=com.us2ever.app
+  // Så lenge den er tom, blir Android-brukere værende på denne siden og ser «Kommer snart».
+  // ---------------------------------------------------------------------------------------------
+  var IOS_URL = "https://apps.apple.com/app/us2ever/id6844681530";
+  var ANDROID_URL = "";
+
+  // Appens eget URL-skjema (app.json → "scheme") og ruten som tar imot lenken (app/get.tsx).
+  var APP_SCHEME_URL = "us2ever://get";
+  var ANDROID_PACKAGE = "com.us2ever.app";
+  // Hvor lenge vi venter på at appen åpner før vi sender videre til butikken.
+  var FALLBACK_MS = 1600;
+
+  (function () {
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/i.test(ua);
+    // Innebygde nettlesere i sosiale apper følger ikke Universal Links, så der prøver vi URL-skjemaet først.
+    var inApp = /Snapchat|Instagram|FBAN|FBAV|FB_IAB|FB4A|TikTok|musical_ly|BytedanceWebview|Pinterest|Line\//i.test(ua);
+    // ?vis på slutten av adressen viser siden uten videresending (nyttig for deling og testing).
+    if (/[?&]vis\b/.test(location.search)) return;
+
+    function goToStoreLater(url) {
+      if (!url) return;
+      var timer = setTimeout(function () {
+        if (!document.hidden) location.replace(url);
+      }, FALLBACK_MS);
+      // Åpnet appen seg, blir siden skjult – da skal vi ikke sende til butikken.
+      document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); });
+      window.addEventListener("pagehide", function () { clearTimeout(timer); });
+    }
+
+    if (isIOS) {
+      if (inApp) {
+        location.href = APP_SCHEME_URL;
+        goToStoreLater(IOS_URL);
+      } else {
+        // Safari: er appen installert, åpner Universal Link-en den før siden lastes. Ellers App Store
+        // (som viser «Åpne» hvis appen likevel er installert).
+        location.replace(IOS_URL);
+      }
+    } else if (isAndroid) {
+      // Chrome m.fl.: intent-lenken åpner appen hvis den er installert, ellers fallback-adressen.
+      var fallback = ANDROID_URL || (location.origin + location.pathname + "?vis");
+      location.href = "intent://get#Intent;scheme=us2ever;package=" + ANDROID_PACKAGE +
+        ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+      // Nettlesere som ignorerer intent-lenker: prøv skjemaet, og send til Google Play etterpå.
+      goToStoreLater(ANDROID_URL);
+    }
+  })();
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FFF5F3; --card: #FFFFFF; --soft: #F5DAD9; --accent: #982E47; --fill: #C34B60;
+    --text: #211519; --muted: rgba(33, 21, 25, 0.72); --line: rgba(152, 46, 71, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #211519; --card: #2E1D23; --soft: #38242B; --accent: #F5DAD9; --fill: #C34B60;
+      --text: #FFF5F3; --muted: rgba(255, 245, 243, 0.72); --line: rgba(245, 218, 217, 0.16); }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-image: radial-gradient(ellipse at top, var(--soft), transparent 60%); }
+  main { max-width: 560px; margin: 0 auto; padding: 48px 22px 40px; text-align: center; }
+  .logo { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 10px 30px rgba(152, 46, 71, 0.25); }
+  h1 { font-size: 32px; line-height: 1.2; margin: 26px 0 10px; letter-spacing: -0.01em; }
+  .lead { color: var(--muted); margin: 0 auto 30px; max-width: 30em; }
+  .stores { display: flex; flex-direction: column; gap: 12px; align-items: center; margin-bottom: 36px; }
+  .store { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 300px; padding: 13px 20px;
+    border-radius: 14px; text-decoration: none; font-weight: 600; background: var(--fill); color: #FFFFFF;
+    transition: transform 0.15s ease, background 0.15s ease; }
+  .store:hover { background: #982E47; transform: translateY(-1px); }
+  .store svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
+  .store small { display: block; font-weight: 400; font-size: 12px; opacity: 0.85; }
+  .store span { text-align: left; line-height: 1.25; }
+  .store.soon { background: transparent; color: var(--muted); border: 1px dashed var(--line); pointer-events: none; }
+  ul.features { list-style: none; padding: 0; margin: 0 auto 36px; max-width: 26em; text-align: left; }
+  ul.features li { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ul.features li:last-child { border-bottom: 0; }
+  ul.features b { display: block; }
+  ul.features .ico { flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--soft);
+    display: grid; place-items: center; font-size: 17px; }
+  ul.features p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+  .open-app { margin: -18px 0 32px; font-size: 15px; }
+  .open-app a { color: var(--accent); }
+  footer { font-size: 14px; color: var(--muted); }
+  footer a { color: var(--accent); }
+  .lang { position: absolute; top: 16px; right: 18px; font-size: 14px; color: var(--accent); background: none;
+    border: 0; cursor: pointer; font: inherit; }
+</style>
+</head>
+<body>
+<button class="lang" type="button" id="lang" aria-label="Switch language">English</button>
+<main>
+  <img class="logo" src="/logo.png" alt="Us2Ever" width="112" height="112">
+  <h1 data-en="An app for the two of you">En app for dere to</h1>
+  <p class="lead" data-en="Small daily moments that keep you close – a question to talk about, a shared calendar, memories and games for couples.">Små hverdagsøyeblikk som holder dere nær hverandre – et spørsmål å snakke om, felles kalender, minner og spill for par.</p>
+
+  <div class="stores">
+    <a class="store" id="ios" href="https://apps.apple.com/app/us2ever/id6844681530">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.3-.88-2.28-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.68.97.07 1.96-.5 2.56-1.22z"/></svg>
+      <span><small data-en="Download on the">Last ned fra</small>App Store</span>
+    </a>
+    <a class="store soon" id="android" href="#" aria-disabled="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8L3.6 2.2zm10.7 8.7 2.7-2.8L5.2 1.4c-.3-.2-.7-.2-1 0l10.1 9.5zm0 2.2L4.2 22.6c.3.2.7.2 1 0l11.8-6.7-2.7-2.8zm6.5-2.3-2.6-1.5-3 3.1 3 3.1 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg>
+      <span><small id="android-small" data-en="Coming soon to">Kommer snart på</small>Google Play</span>
+    </a>
+  </div>
+
+  <p class="open-app" id="open-app" hidden><a href="us2ever://get" data-en="Already have the app? Open Us2Ever">Har du appen allerede? Åpne Us2Ever</a></p>
+
+  <ul class="features">
+    <li><span class="ico">💬</span><div><b data-en="Today's question">Dagens spørsmål</b><p data-en="Answer each day and see what your partner said.">Svar hver dag og se hva den andre svarte.</p></div></li>
+    <li><span class="ico">📅</span><div><b data-en="Shared calendar and countdowns">Felles kalender og nedtellinger</b><p data-en="Plans, anniversaries and the things you look forward to.">Planer, merkedager og det dere gleder dere til.</p></div></li>
+    <li><span class="ico">📸</span><div><b data-en="Memories and milestones">Minner og milepæler</b><p data-en="Collect the moments that matter, just for the two of you.">Samle øyeblikkene som betyr noe – bare for dere to.</p></div></li>
+    <li><span class="ico">🎲</span><div><b data-en="Games for two">Spill for to</b><p data-en="Light, playful ways to get to know each other better.">Lette og lekne måter å bli enda bedre kjent på.</p></div></li>
+  </ul>
+
+  <footer>
+    <a href="/personvern" data-en-href="/en/privacy" data-en="Privacy">Personvern</a> ·
+    <a href="/vilkar" data-en-href="/en/terms" data-en="Terms">Vilkår</a> ·
+    <a href="mailto:tim.app.maria@gmail.com" data-en="Contact">Kontakt</a>
+  </footer>
+</main>
+<script>
+  (function () {
+    // Knappene bruker de samme lenkene som videresendingen øverst.
+    document.getElementById("ios").href = IOS_URL;
+    var android = document.getElementById("android");
+    if (ANDROID_URL) {
+      android.href = ANDROID_URL;
+      android.classList.remove("soon");
+      android.removeAttribute("aria-disabled");
+      var small = document.getElementById("android-small");
+      small.textContent = "Last ned fra";
+      small.setAttribute("data-en", "Get it on");
+    }
+
+    // På mobil: en manuell lenke som åpner appen hvis den er installert.
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("open-app").hidden = false;
+
+    // Norsk som standard, engelsk for andre språk. Knappen øverst bytter.
+    var nodes = document.querySelectorAll("[data-en]");
+    var original = [];
+    for (var i = 0; i < nodes.length; i++) original.push({ text: nodes[i].textContent, href: nodes[i].getAttribute("href") });
+    var btn = document.getElementById("lang");
+    function apply(en) {
+      for (var i = 0; i < nodes.length; i++) {
+        nodes[i].textContent = en ? nodes[i].getAttribute("data-en") : original[i].text;
+        var enHref = nodes[i].getAttribute("data-en-href");
+        if (enHref) nodes[i].setAttribute("href", en ? enHref : original[i].href);
+      }
+      document.documentElement.lang = en ? "en" : "nb";
+      document.title = en ? "Us2Ever – get the app" : "Us2Ever – last ned appen";
+      btn.textContent = en ? "Norsk" : "English";
+      btn.setAttribute("aria-label", en ? "Bytt til norsk" : "Switch to English");
+    }
+    var en = !/^(nb|nn|no)\b/i.test(navigator.language || "nb");
+    apply(en);
+    btn.addEventListener("click", function () { en = !en; apply(en); });
+  })();
+</script>
+</body>
+</html>

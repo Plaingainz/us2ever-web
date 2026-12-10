@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "CSXATMVK4N.com.us2ever.app",
+        "appIDs": ["CSXATMVK4N.com.us2ever.app"],
+        "paths": ["/get", "/get/*"],
+        "components": [
+          { "/": "/get", "comment": "Felles nedlastingslenke: åpner appen hvis den er installert" },
+          { "/": "/get/*" }
+        ]
+      }
+    ]
+  }
+}
