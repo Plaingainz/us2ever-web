@@ -2,36 +2,173 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Us2Ever – app for par</title>
-<style>
-  :root { color-scheme: light dark; --accent: #d6336c; --text: #1f1d24; --muted: #6b6772; --bg: #fffafb; --line: #ecdfe4; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #ff7aa2; --text: #f4eff2; --muted: #b5adb5; --bg: #17141a; --line: #342b33; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  nav { display: flex; justify-content: space-between; margin-bottom: 24px; font-weight: 600; }
-  a { color: var(--accent); }
-  h1 { font-size: 30px; line-height: 1.2; } h2 { margin-top: 40px; font-size: 22px; } h3 { font-size: 18px; margin-top: 28px; }
-  .table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-  code { font-size: 0.92em; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Us2Ever – kjæresteapp for par med parspill og dagens spørsmål</title>
+<meta name="description" content="Us2Ever er en privat app for par og nære venner: dagens spørsmål, over 10 parspill, felles kalender, nedtellinger og minner. Gratis, uten reklame og sporing.">
+<link rel="canonical" href="https://us2ever.com/">
+<link rel="alternate" hreflang="nb" href="https://us2ever.com/">
+<link rel="alternate" hreflang="en" href="https://us2ever.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://us2ever.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Us2Ever">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Us2Ever – kjæresteappen for dere to">
+<meta property="og:description" content="Us2Ever er en privat app for par og nære venner: dagens spørsmål, over 10 parspill, felles kalender, nedtellinger og minner. Gratis, uten reklame og sporing.">
+<meta property="og:url" content="https://us2ever.com/">
+<meta property="og:image" content="https://us2ever.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Us2Ever-logoen over et par som ser solnedgangen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Us2Ever – kjæresteappen for dere to">
+<meta name="twitter:description" content="Us2Ever er en privat app for par og nære venner: dagens spørsmål, over 10 parspill, felles kalender, nedtellinger og minner. Gratis, uten reklame og sporing.">
+<meta name="twitter:image" content="https://us2ever.com/og-image.jpg">
+<meta name="apple-itunes-app" content="app-id=6844681530">
+<meta name="theme-color" content="#FFF5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211519" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://us2ever.com/#organization",
+   "name": "Us2Ever",
+   "url": "https://us2ever.com/",
+   "logo": "https://us2ever.com/logo.png"
+  },
+  {
+   "@type": "MobileApplication",
+   "@id": "https://us2ever.com/#app",
+   "name": "Us2Ever",
+   "description": "Us2Ever er en privat app for par og nære venner: dagens spørsmål, over 10 parspill, felles kalender, nedtellinger og minner. Gratis, uten reklame og sporing.",
+   "url": "https://us2ever.com/",
+   "image": "https://us2ever.com/og-image.jpg",
+   "operatingSystem": "iOS, Android",
+   "applicationCategory": "LifestyleApplication",
+   "inLanguage": [
+    "nb",
+    "en"
+   ],
+   "installUrl": [
+    "https://apps.apple.com/app/us2ever/id6844681530",
+    "https://play.google.com/store/apps/details?id=com.us2ever.app"
+   ],
+   "sameAs": [
+    "https://apps.apple.com/app/us2ever/id6844681530",
+    "https://play.google.com/store/apps/details?id=com.us2ever.app"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "NOK"
+   },
+   "publisher": {
+    "@id": "https://us2ever.com/#organization"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
-<main>
-<nav><a href="/">Us2Ever</a><a href="/en/privacy">English</a></nav>
-<h1>Us2Ever – app for par</h1>
-<p>Us2Ever er en app for par og venner som vil holde kontakten i hverdagen: dagens spørsmål, felles kalender, minner, nedtellinger og spill for to.</p>
-<p><a href="/get"><strong>Last ned Us2Ever for iPhone og Android →</strong></a></p>
-<h2>Juridisk</h2>
-<ul>
-<li><a href="/personvern">Personvernerklæring</a> · <a href="/en/privacy">Privacy policy</a></li>
-<li><a href="/vilkar">Vilkår for bruk</a> · <a href="/en/terms">Terms of use</a></li>
-<li><a href="/slett-konto">Slett konto og data</a> · <a href="/en/delete-account">Delete account and data</a></li>
+<a class="skip" href="#innhold">Hopp til innholdet</a>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"><span>Us2Ever</span></a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+  </div>
+  <nav class="links" aria-label="Sider"><a href="/parspill/">Parspill</a><a href="/sporsmal-til-kjaresten/">Spørsmål</a><a href="/aktiviteter-for-par/">Aktiviteter</a><a href="/langdistanse/">Langdistanse</a></nav>
+</header>
+<main id="innhold">
+
+<section class="hero">
+  <img class="logo" src="/logo.png" alt="Us2Ever-logo" width="104" height="104">
+  <h1>Us2Ever – kjæresteappen for dere to</h1>
+  <p class="lead">En privat app for par og nære venner: dagens spørsmål, parspill fra hver deres telefon, felles kalender og minnene deres samlet på ett sted. Uten reklame og uten sporing.</p>
+  <div class="stores hero-stores">
+  <a class="store" href="https://apps.apple.com/app/us2ever/id6844681530"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.3-.88-2.28-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.68.97.07 1.96-.5 2.56-1.22z"/></svg><span><small>Last ned fra</small>App Store</span></a>
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.us2ever.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8L3.6 2.2zm10.7 8.7 2.7-2.8L5.2 1.4c-.3-.2-.7-.2-1 0l10.1 9.5zm0 2.2L4.2 22.6c.3.2.7.2 1 0l11.8-6.7-2.7-2.8zm6.5-2.3-2.6-1.5-3 3.1 3 3.1 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg><span><small>Last ned fra</small>Google Play</span></a>
+</div>
+<p class="free">Gratis å laste ned og bruke · iPhone og Android · ingen reklame</p>
+</section>
+
+<h2>Alt dere trenger for å holde kontakten i hverdagen</h2>
+<ul class="grid">
+  <li class="card"><span class="ico" aria-hidden="true">💬</span><h3>Dagens spørsmål</h3><p>Begge svarer på hver sin telefon. Svarene låses opp først når begge har svart – en liten, ærlig samtale hver dag.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">🎯</span><h3>Over 10 parspill</h3><p>Treffsikker, Kunnskapsduell, Hukommelsesduell, 3/4/5 på rad, Snake, «Hvem av oss …?», Tegn og gjett og Beslutningshjulet – fra hver deres telefon.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">💗</span><h3>«Tenker på deg»</h3><p>Send et hjerte eller en kort hilsen med ett trykk når du savner den andre.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">📅</span><h3>Felles kalender og nedtellinger</h3><p>Planer, merkedager, ferier og dater – og en nedtelling til det dere gleder dere til.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">📸</span><h3>Milepæler, minner og kollasjer</h3><p>De store øyeblikkene i forholdet med dato, og et privat bildealbum. Bilder lastes opp uten GPS-posisjon.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">🌿</span><h3>Mobilfri tid</h3><p>Legg bort telefonene sammen med en felles nedtelling og forslag til ting å gjøre.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">🫂</span><h3>«Tung dag»</h3><p>Si fra med en enkel innsjekk når du trenger litt ekstra omtanke.</p></li>
+  <li class="card"><span class="ico" aria-hidden="true">🌙</span><h3>2Ever After Dark (18+)</h3><p>Valgfrie, romantiske og lekne kort for voksne. Låses bare opp når begge har sagt ja.</p></li>
 </ul>
-<h2>Kontakt</h2>
-<p>E-post (support og personvern): <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a></p>
-<p>Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norge</p>
+
+<h2>Slik kommer dere i gang</h2>
+<ol class="steps">
+  <li>Last ned Us2Ever på hver deres telefon.</li>
+  <li>Logg inn og velg om dere er kjærester eller bestevenner.</li>
+  <li>Den ene deler koblingskoden sin (8 tegn, for eksempel ABCD-EFGH).</li>
+  <li>Den andre trykker «Jeg har en kode» og skriver den inn. Ferdig – nå er dere koblet sammen.</li>
+</ol>
+
+<h2>For kjærester – og bestevenner</h2>
+<p>Us2Ever er laget for to personer som står hverandre nær. Det fungerer like godt for samboere som for nyforelskede, for par i et langdistanseforhold og for to bestevenner som vil holde kontakten. Appen er på norsk og engelsk.</p>
+
+<h2>Privat fra bunnen av</h2>
+<ul>
+  <li>Ingen reklame, ingen salg av data og ingen sporing eller analyseverktøy fra tredjeparter.</li>
+  <li>Det dere deler, ser bare dere to.</li>
+  <li>Bilder lastes opp uten GPS-posisjon.</li>
+  <li>Du kan slette kontoen og dataene dine selv, direkte i appen.</li>
+  <li>Aldersgrense 13 år. Brukere mellom 13 og 17 kan ikke kobles sammen med brukere over 18.</li>
+</ul>
+<p>Les mer i <a href="/personvern/">personvernerklæringen</a>.</p>
+
+<h2>Ideer og inspirasjon for par</h2>
+<ul class="grid">
+  <li class="card"><h3><a href="/parspill/">Parspill for to</a></h3><p>Spill dere kan spille mot hverandre – i samme sofa eller hver for dere.</p></li>
+  <li class="card"><h3><a href="/sporsmal-til-kjaresten/">Spørsmål til kjæresten</a></h3><p>Over 30 spørsmål som får i gang de gode samtalene.</p></li>
+  <li class="card"><h3><a href="/aktiviteter-for-par/">Aktiviteter for par</a></h3><p>Enkle ting å gjøre sammen – hjemme, ute og helt uten mobil.</p></li>
+  <li class="card"><h3><a href="/langdistanse/">Langdistanseforhold</a></h3><p>Små vaner som gjør avstanden lettere å leve med.</p></li>
+</ul>
+
+<h2>Ofte stilte spørsmål</h2>
+<details><summary>Hva koster Us2Ever?</summary><p>Us2Ever er gratis å laste ned og bruke. Det er ingen reklame i appen.</p></details>
+<details><summary>Må begge ha appen?</summary><p>Ja. Dere installerer appen på hver deres telefon og kobler dere sammen med en kort kode. Alt synkroniseres mellom telefonene.</p></details>
+<details><summary>Hvem kan se det vi deler?</summary><p>Bare dere to. Vi viser ingen reklame og bruker ingen sporing fra tredjeparter.</p></details>
+<details><summary>Fungerer det i et langdistanseforhold?</summary><p>Ja. Dagens spørsmål, «Tenker på deg», spillene og den felles kalenderen fungerer like godt når dere bor langt fra hverandre.</p></details>
+<details><summary>Kan vi bruke appen som venner?</summary><p>Ja. Velg bestevenner når du starter, så tilpasses appen til det.</p></details>
+<details><summary>Hvilken aldersgrense gjelder?</summary><p>Us2Ever er for alle fra 13 år. Brukere mellom 13 og 17 kan ikke kobles sammen med brukere over 18. 2Ever After Dark er bare for voksne (18+) og krever samtykke fra begge.</p></details>
+
+<h2>Juridisk og kontakt</h2>
+<ul>
+  <li><a href="/personvern/">Personvernerklæring</a> · <a href="/en/privacy/" hreflang="en">Privacy policy</a></li>
+  <li><a href="/vilkar/">Vilkår for bruk</a> · <a href="/en/terms/" hreflang="en">Terms of use</a></li>
+  <li><a href="/slett-konto/">Slett konto og data</a> · <a href="/en/delete-account/" hreflang="en">Delete account and data</a></li>
+  <li>E-post (support og personvern): <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a></li>
+</ul>
+
+
+<section class="cta">
+  <h2>Prøv Us2Ever sammen</h2>
+  <p>Last ned appen på hver deres telefon, koble dere sammen med en kort kode, og svar på dagens første spørsmål i kveld.</p>
+  <div class="stores ">
+  <a class="store" href="https://apps.apple.com/app/us2ever/id6844681530"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.27 1.88-3.32-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.87-.76-1.47.02-2.83.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.05 1.6 2.24 2.73 2.2 1.1-.05 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.47-.03-.01-2.3-.88-2.28-3.5zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.68.97.07 1.96-.5 2.56-1.22z"/></svg><span><small>Last ned fra</small>App Store</span></a>
+  <a class="store" href="https://play.google.com/store/apps/details?id=com.us2ever.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8L3.6 2.2zm10.7 8.7 2.7-2.8L5.2 1.4c-.3-.2-.7-.2-1 0l10.1 9.5zm0 2.2L4.2 22.6c.3.2.7.2 1 0l11.8-6.7-2.7-2.8zm6.5-2.3-2.6-1.5-3 3.1 3 3.1 2.6-1.5c.8-.5.8-1.7 0-2.2z"/></svg><span><small>Last ned fra</small>Google Play</span></a>
+</div>
+<p class="free">Gratis å laste ned og bruke · iPhone og Android · ingen reklame</p>
+</section>
 </main>
+<footer class="foot">
+  <p><strong>Les mer:</strong> <a href="/parspill/">Parspill</a> · <a href="/sporsmal-til-kjaresten/">Spørsmål</a> · <a href="/aktiviteter-for-par/">Aktiviteter</a> · <a href="/langdistanse/">Langdistanse</a></p>
+  <p><a href="/personvern/">Personvern</a> · <a href="/vilkar/">Vilkår</a> · <a href="/slett-konto/">Slett konto</a> · <a href="mailto:tim.app.maria@gmail.com">Kontakt</a></p>
+  <p class="org">Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norge</p>
+</footer>
 </body>
 </html>
