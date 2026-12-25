@@ -7,12 +7,21 @@
 <meta name="description" content="Us2Ever er en app for dere to: dagens spørsmål, felles kalender, minner, nedtellinger og spill for par. Last ned for iPhone og Android.">
 <meta property="og:title" content="Us2Ever – app for dere to">
 <meta property="og:description" content="Dagens spørsmål, felles kalender, minner og spill for par.">
-<meta property="og:image" content="https://us2ever.com/logo.png">
-<meta property="og:url" content="https://us2ever.com/get">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Us2Ever">
+<meta property="og:image" content="https://us2ever.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://us2ever.com/get/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://us2ever.com/og-image.jpg">
+<!-- Videresendingsside (og invitasjonskoder via /get/KODE → 404.html): skal ikke i søkeresultatene. -->
+<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#FFF5F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#211519" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/logo.png">
-<link rel="canonical" href="https://us2ever.com/get">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://us2ever.com/get/">
 <script>
   // ---------------------------------------------------------------------------------------------
   // Butikklenker. Begge appene er publisert (Google Play bekreftet 25.12.2026). Tom ANDROID_URL gir «Kommer snart» –
@@ -27,6 +36,26 @@
   // Hvor lenge vi venter på at appen åpner før vi sender videre til butikken.
   var FALLBACK_MS = 1600;
 
+  // ---------------------------------------------------------------------------------------------
+  // Invitasjonskode. Appen deler https://us2ever.com/get/KODE. Den adressen finnes ikke som fil, så
+  // GitHub Pages viser 404.html, som sender hit med koden i #-delen (/get/#ABCD-EFGH). #-delen sendes
+  // aldri til noen server, og siden har ingen analyse eller sporing. Samme alfabet som src/lib/inviteCode.ts
+  // i appen. Med gyldig kode viser siden koden og sender IKKE videre til butikken (koden må kopieres først).
+  // ---------------------------------------------------------------------------------------------
+  var INVITE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  function parseInviteCode(raw) {
+    var code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (code.length !== 8) return null;
+    for (var i = 0; i < code.length; i++) if (INVITE_ALPHABET.indexOf(code.charAt(i)) < 0) return null;
+    return code;
+  }
+  var INVITE_CODE = (function () {
+    var hash = "";
+    try { hash = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { hash = location.hash.replace(/^#/, ""); }
+    hash = hash.replace(/^(kode|code)=/i, "");
+    return parseInviteCode(hash);
+  })();
+
   (function () {
     var ua = navigator.userAgent || "";
     var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -35,6 +64,8 @@
     var inApp = /Snapchat|Instagram|FBAN|FBAV|FB_IAB|FB4A|TikTok|musical_ly|BytedanceWebview|Pinterest|Line\//i.test(ua);
     // ?vis på slutten av adressen viser siden uten videresending (nyttig for deling og testing).
     if (/[?&]vis\b/.test(location.search)) return;
+    // Invitasjonskode: vis koden i stedet for å sende videre.
+    if (INVITE_CODE) return;
 
     function goToStoreLater(url) {
       if (!url) return;
@@ -102,9 +133,21 @@
   .open-app { margin: -18px 0 32px; font-size: 15px; }
   .open-app a { color: var(--accent); }
   footer { font-size: 14px; color: var(--muted); }
-  footer a { color: var(--accent); }
-  .lang { position: absolute; top: 16px; right: 18px; font-size: 14px; color: var(--accent); background: none;
-    border: 0; cursor: pointer; font: inherit; }
+  footer a { color: var(--accent); display: inline-block; padding: 12px 4px; }
+  .invite { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px 16px;
+    margin: 0 auto 28px; max-width: 360px; }
+  .invite-label { margin: 0; font-size: 14px; color: var(--muted); }
+  .code { margin: 4px 0 12px; font: 700 34px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.06em;
+    color: var(--text); user-select: all; -webkit-user-select: all; }
+  .copy { min-height: 48px; min-width: 200px; padding: 10px 22px; border-radius: 14px; border: 2px solid var(--fill);
+    background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; }
+  .copy:hover, .copy:focus-visible { background: var(--soft); }
+  .copied { min-height: 1.5em; margin: 6px 0 4px; font-size: 14px; color: var(--muted); }
+  ol.invite-steps { text-align: left; margin: 4px auto 8px; padding-left: 1.4em; max-width: 19em; }
+  ol.invite-steps li { padding: 3px 0; }
+  .invite-note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .lang { position: absolute; top: 8px; right: 10px; color: var(--accent); background: none;
+    border: 0; cursor: pointer; font: inherit; font-size: 15px; min-height: 44px; padding: 0 10px; }
 </style>
 </head>
 <body>
@@ -113,6 +156,19 @@
   <img class="logo" src="/logo.png" alt="Us2Ever" width="112" height="112">
   <h1 data-en="An app for the two of you">En app for dere to</h1>
   <p class="lead" data-en="Small daily moments that keep you close – a question to talk about, a shared calendar, memories and games for couples.">Små hverdagsøyeblikk som holder dere nær hverandre – et spørsmål å snakke om, felles kalender, minner og spill for par.</p>
+
+  <section class="invite" id="invite" hidden>
+    <p class="invite-label" data-en="Your invite code">Invitasjonskoden din</p>
+    <p class="code" id="invite-code" translate="no"></p>
+    <button class="copy" type="button" id="copy" data-en="Copy code">Kopier kode</button>
+    <p class="copied" id="copied" role="status" aria-live="polite"></p>
+    <ol class="invite-steps">
+      <li data-en="Download Us2Ever.">Last ned Us2Ever.</li>
+      <li data-en="Sign in.">Logg inn.</li>
+      <li data-en="Tap “I have a code” and paste the code.">Trykk «Jeg har en kode» og lim inn koden.</li>
+    </ol>
+    <p class="invite-note" data-en="The code is valid for a limited time. If it doesn't work, ask for a new one.">Koden gjelder en begrenset tid. Virker den ikke, be om en ny.</p>
+  </section>
 
   <div class="stores">
     <a class="store" id="ios" href="https://apps.apple.com/app/us2ever/id6844681530">
@@ -157,6 +213,18 @@
     // På mobil: en manuell lenke som åpner appen hvis den er installert.
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("open-app").hidden = false;
 
+    // Invitasjonskode (se INVITE_CODE øverst): vis koden, «Kopier kode» og stegene.
+    var formatted = INVITE_CODE ? INVITE_CODE.slice(0, 4) + "-" + INVITE_CODE.slice(4) : "";
+    if (INVITE_CODE) {
+      var h1 = document.querySelector("h1"), lead = document.querySelector(".lead");
+      h1.textContent = "Du er invitert til Us2Ever";
+      h1.setAttribute("data-en", "You're invited to Us2Ever");
+      lead.textContent = "Last ned appen, logg inn og skriv inn koden under for å koble dere sammen.";
+      lead.setAttribute("data-en", "Download the app, sign in and enter the code below to link up.");
+      document.getElementById("invite-code").textContent = formatted;
+      document.getElementById("invite").hidden = false;
+    }
+
     // Norsk som standard, engelsk for andre språk. Knappen øverst bytter.
     var nodes = document.querySelectorAll("[data-en]");
     var original = [];
@@ -169,13 +237,38 @@
         if (enHref) nodes[i].setAttribute("href", en ? enHref : original[i].href);
       }
       document.documentElement.lang = en ? "en" : "nb";
-      document.title = en ? "Us2Ever – get the app" : "Us2Ever – last ned appen";
+      document.title = INVITE_CODE ? (en ? "Us2Ever – your invite code" : "Us2Ever – invitasjonskoden din")
+        : (en ? "Us2Ever – get the app" : "Us2Ever – last ned appen");
       btn.textContent = en ? "Norsk" : "English";
       btn.setAttribute("aria-label", en ? "Bytt til norsk" : "Switch to English");
     }
     var en = !/^(nb|nn|no)\b/i.test(navigator.language || "nb");
     apply(en);
     btn.addEventListener("click", function () { en = !en; apply(en); });
+
+    if (INVITE_CODE) {
+      var status = document.getElementById("copied");
+      function done(ok) {
+        status.textContent = ok ? (en ? "Copied! Paste it in the app." : "Kopiert! Lim den inn i appen.")
+          : (en ? "Couldn't copy – hold your finger on the code to copy it." : "Fikk ikke kopiert – hold fingeren på koden for å kopiere.");
+      }
+      function fallbackCopy() {
+        var ta = document.createElement("textarea");
+        ta.value = formatted; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, formatted.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        done(ok);
+      }
+      document.getElementById("copy").addEventListener("click", function () {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(formatted).then(function () { done(true); }, fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      });
+    }
   })();
 </script>
 </body>

@@ -2,35 +2,58 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Us2Ever – app for par</title>
-<style>
-  :root { color-scheme: light dark; --accent: #d6336c; --text: #1f1d24; --muted: #6b6772; --bg: #fffafb; --line: #ecdfe4; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #ff7aa2; --text: #f4eff2; --muted: #b5adb5; --bg: #17141a; --line: #342b33; } }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
-  nav { display: flex; justify-content: space-between; margin-bottom: 24px; font-weight: 600; }
-  a { color: var(--accent); }
-  h1 { font-size: 30px; line-height: 1.2; } h2 { margin-top: 40px; font-size: 22px; } h3 { font-size: 18px; margin-top: 28px; }
-  .table { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 15px; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-  code { font-size: 0.92em; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fant ikke siden – Us2Ever</title>
+<meta name="robots" content="noindex">
+<script>
+  // GitHub Pages viser denne siden for alle adresser som ikke finnes – også invitasjonslenkene
+  // https://us2ever.com/get/KODE som appen deler. De sendes videre til /get/ med koden i #-delen,
+  // som aldri sendes til noen server. Ugyldig kode → vanlig /get-side. Ingen analyse eller sporing.
+  (function () {
+    var m = location.pathname.match(/^\/get\/([^\/]+)\/?$/i);
+    if (!/^\/get\//i.test(location.pathname)) return;
+    var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    var raw = "";
+    if (m) { try { raw = decodeURIComponent(m[1]); } catch (e) { raw = m[1]; } }
+    var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    var ok = code.length === 8;
+    for (var i = 0; ok && i < code.length; i++) if (ALPHABET.indexOf(code.charAt(i)) < 0) ok = false;
+    location.replace(ok ? "/get/#" + code.slice(0, 4) + "-" + code.slice(4) : "/get/");
+  })();
+</script>
+<meta name="theme-color" content="#FFF5F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#211519" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/"><img src="/logo.png" alt="" width="36" height="36"><span>Us2Ever</span></a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+  </div>
+</header>
 <main>
-<nav><a href="/">Us2Ever</a><a href="/en/privacy">English</a></nav>
-<h1>Fant ikke siden</h1>
-<p>Us2Ever er en app for par og venner som vil holde kontakten i hverdagen: dagens spørsmål, felles kalender, minner, nedtellinger og spill for to.</p>
-<h2>Juridisk</h2>
+<section class="page-head">
+  <h1>Fant ikke siden</h1>
+  <p class="lead">Siden finnes ikke, eller den har flyttet. <span lang="en">Page not found.</span></p>
+  <noscript><p class="note">Fikk du en invitasjonslenke? Gå til <a href="/get/">us2ever.com/get</a> for å laste ned appen. Trykk «Jeg har en kode» i appen og skriv inn koden fra lenken (de 8 tegnene etter /get/).</p></noscript>
+</section>
+<h2>Kanskje du lette etter</h2>
 <ul>
-<li><a href="/personvern">Personvernerklæring</a> · <a href="/en/privacy">Privacy policy</a></li>
-<li><a href="/vilkar">Vilkår for bruk</a> · <a href="/en/terms">Terms of use</a></li>
-<li><a href="/slett-konto">Slett konto og data</a> · <a href="/en/delete-account">Delete account and data</a></li>
+  <li><a href="/">Forsiden</a> · <a href="/en/" hreflang="en">Home (English)</a></li>
+  <li><a href="/get/">Last ned Us2Ever for iPhone og Android</a></li>
+  <li><a href="/parspill/">Parspill</a> · <a href="/sporsmal-til-kjaresten/">Spørsmål til kjæresten</a> · <a href="/aktiviteter-for-par/">Aktiviteter for par</a> · <a href="/langdistanse/">Langdistanse</a></li>
+  <li><a href="/personvern/">Personvernerklæring</a> · <a href="/en/privacy/" hreflang="en">Privacy policy</a></li>
+  <li><a href="/vilkar/">Vilkår for bruk</a> · <a href="/en/terms/" hreflang="en">Terms of use</a></li>
+  <li><a href="/slett-konto/">Slett konto og data</a> · <a href="/en/delete-account/" hreflang="en">Delete account and data</a></li>
 </ul>
 <h2>Kontakt</h2>
 <p>E-post (support og personvern): <a href="mailto:tim.app.maria@gmail.com">tim.app.maria@gmail.com</a></p>
-<p>Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norge</p>
 </main>
+<footer class="foot">
+  <p class="org">Tim Enersen (enkeltpersonforetak), org.nr. 922660476, Norge</p>
+</footer>
 </body>
 </html>
