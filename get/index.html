@@ -40,7 +40,7 @@
   // Invitasjonskode. Appen deler https://us2ever.com/get/KODE. Den adressen finnes ikke som fil, så
   // GitHub Pages viser 404.html, som sender hit med koden i #-delen (/get/#ABCD-EFGH). #-delen sendes
   // aldri til noen server, og siden har ingen analyse eller sporing. Samme alfabet som src/lib/inviteCode.ts
-  // i appen. Med gyldig kode viser siden koden og sender IKKE videre til butikken (koden må kopieres først).
+  // i appen. Med gyldig kode sender siden IKKE videre til butikken: den viser «Åpne Us2Ever og koble til» (ingen kode å skrive inn).
   // ---------------------------------------------------------------------------------------------
   var INVITE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
   function parseInviteCode(raw) {
@@ -64,7 +64,7 @@
     var inApp = /Snapchat|Instagram|FBAN|FBAV|FB_IAB|FB4A|TikTok|musical_ly|BytedanceWebview|Pinterest|Line\//i.test(ua);
     // ?vis på slutten av adressen viser siden uten videresending (nyttig for deling og testing).
     if (/[?&]vis\b/.test(location.search)) return;
-    // Invitasjonskode: vis koden i stedet for å sende videre.
+    // Invitasjon: vis stegene og knappen i stedet for å sende videre.
     if (INVITE_CODE) return;
 
     function goToStoreLater(url) {
@@ -158,16 +158,13 @@
   <p class="lead" data-en="Small daily moments that keep you close – a question to talk about, a shared calendar, memories and games for couples.">Små hverdagsøyeblikk som holder dere nær hverandre – et spørsmål å snakke om, felles kalender, minner og spill for par.</p>
 
   <section class="invite" id="invite" hidden>
-    <p class="invite-label" data-en="Your invite code">Invitasjonskoden din</p>
-    <p class="code" id="invite-code" translate="no"></p>
-    <button class="copy" type="button" id="copy" data-en="Copy code">Kopier kode</button>
-    <p class="copied" id="copied" role="status" aria-live="polite"></p>
     <ol class="invite-steps">
-      <li data-en="Download Us2Ever.">Last ned Us2Ever.</li>
-      <li data-en="Sign in.">Logg inn.</li>
-      <li data-en="Tap “I have a code” and paste the code.">Trykk «Jeg har en kode» og lim inn koden.</li>
+      <li data-en="Download Us2Ever with the buttons below.">Last ned Us2Ever med knappene under.</li>
+      <li data-en="Come back to this page and tap “Open Us2Ever and link up”.">Kom tilbake til denne siden og trykk «Åpne Us2Ever og koble til».</li>
+      <li data-en="Sign in – your phones are linked with one tap. No code needed.">Logg inn – telefonene kobles sammen med ett trykk. Ingen kode trengs.</li>
     </ol>
-    <p class="invite-note" data-en="The code is valid for a limited time. If it doesn't work, ask for a new one.">Koden gjelder en begrenset tid. Virker den ikke, be om en ny.</p>
+    <a class="copy" id="open-invite" href="us2ever://get" data-en="Open Us2Ever and link up">Åpne Us2Ever og koble til</a>
+    <p class="invite-note" data-en="The invite is valid for a limited time. If it doesn't work, ask for a new link.">Invitasjonen gjelder en begrenset tid. Virker den ikke, be om en ny lenke.</p>
   </section>
 
   <div class="stores">
@@ -213,15 +210,15 @@
     // På mobil: en manuell lenke som åpner appen hvis den er installert.
     if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) document.getElementById("open-app").hidden = false;
 
-    // Invitasjonskode (se INVITE_CODE øverst): vis koden, «Kopier kode» og stegene.
-    var formatted = INVITE_CODE ? INVITE_CODE.slice(0, 4) + "-" + INVITE_CODE.slice(4) : "";
+    // Invitasjon (se INVITE_CODE øverst): ingen kode å skrive inn. Knappen åpner appen med invitasjonen
+    // (us2ever://get/KODE), og appen kobler sammen etter innlogging med ett trykk.
     if (INVITE_CODE) {
       var h1 = document.querySelector("h1"), lead = document.querySelector(".lead");
       h1.textContent = "Du er invitert til Us2Ever";
       h1.setAttribute("data-en", "You're invited to Us2Ever");
-      lead.textContent = "Last ned appen, logg inn og skriv inn koden under for å koble dere sammen.";
-      lead.setAttribute("data-en", "Download the app, sign in and enter the code below to link up.");
-      document.getElementById("invite-code").textContent = formatted;
+      lead.textContent = "Last ned appen og åpne invitasjonen – så er dere koblet sammen.";
+      lead.setAttribute("data-en", "Download the app and open the invite – then you're linked up.");
+      document.getElementById("open-invite").setAttribute("href", "us2ever://get/" + INVITE_CODE);
       document.getElementById("invite").hidden = false;
     }
 
@@ -237,7 +234,7 @@
         if (enHref) nodes[i].setAttribute("href", en ? enHref : original[i].href);
       }
       document.documentElement.lang = en ? "en" : "nb";
-      document.title = INVITE_CODE ? (en ? "Us2Ever – your invite code" : "Us2Ever – invitasjonskoden din")
+      document.title = INVITE_CODE ? (en ? "Us2Ever – you're invited" : "Us2Ever – du er invitert")
         : (en ? "Us2Ever – get the app" : "Us2Ever – last ned appen");
       btn.textContent = en ? "Norsk" : "English";
       btn.setAttribute("aria-label", en ? "Bytt til norsk" : "Switch to English");
@@ -246,29 +243,6 @@
     apply(en);
     btn.addEventListener("click", function () { en = !en; apply(en); });
 
-    if (INVITE_CODE) {
-      var status = document.getElementById("copied");
-      function done(ok) {
-        status.textContent = ok ? (en ? "Copied! Paste it in the app." : "Kopiert! Lim den inn i appen.")
-          : (en ? "Couldn't copy – hold your finger on the code to copy it." : "Fikk ikke kopiert – hold fingeren på koden for å kopiere.");
-      }
-      function fallbackCopy() {
-        var ta = document.createElement("textarea");
-        ta.value = formatted; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, formatted.length);
-        var ok = false;
-        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        done(ok);
-      }
-      document.getElementById("copy").addEventListener("click", function () {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(formatted).then(function () { done(true); }, fallbackCopy);
-        } else {
-          fallbackCopy();
-        }
-      });
-    }
   })();
 </script>
 </body>
