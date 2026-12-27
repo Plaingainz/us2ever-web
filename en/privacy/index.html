@@ -38,13 +38,15 @@
 </head>
 <body>
 <main>
-<nav><a href="/en/">Us2Ever</a><a href="/personvern/" hreflang="nb">Norsk</a></nav>
+<nav><a href="/">Us2Ever</a><a href="/personvern" hreflang="nb">Norsk</a></nav>
 <h1>Us2Ever Privacy Policy</h1>
-<p><strong>Last updated: 25 December 2026</strong></p>
+<p><strong>Last updated: [set to the publication date of version 1.0.2]</strong></p>
+<p>Applies from version 1.0.2 of the app.</p>
 <p>Us2Ever is an app for couples and close friends. You share the daily question, calendar, memories, photos and games with each other. This policy explains what information we process, why, who we share it with, how long we keep it and what rights you have.</p>
 <p>In short:</p>
 <ul>
 <li>We never sell your data, show no ads and use no third-party tracking or analytics tools.</li>
+<li>We measure a few fixed steps in the app ourselves, for example that onboarding was completed or an invite was shared, to improve the app. This happens in our own database, without third parties and without anything you write.</li>
 <li>What you share in the app is only visible to you and the person you are linked with.</li>
 <li>You can delete your account and your data yourself, directly in the app.</li>
 </ul>
@@ -78,7 +80,7 @@
 <h3>3.3 Your couple and what you share</h3>
 <p>When you are linked, we store what you create in the app, so you both have it on your phones. This is:</p>
 <ul>
-<li>relationship type (couple or friends), start date and invite code</li>
+<li>relationship type (couple or friends), start date and invite code (also when it is shared as an invite link)</li>
 <li>answers to the daily question, &quot;Thinking of you&quot;, the daily challenge and completed challenges</li>
 <li>calendar events, countdowns, milestones and anniversaries</li>
 <li>memories, collages and categories</li>
@@ -103,8 +105,14 @@
 </ul>
 <h3>3.6 Notifications</h3>
 <p>If you allow notifications, we store a push token for your phone. It is only used to notify you about what happens in your couple, for example that your partner has answered, sent &quot;Thinking of you&quot; or started a game. Notifications are delivered through Apple Push Notification service on iPhone and Google Firebase Cloud Messaging on Android. You can turn notifications off at any time in the app under Settings or in your phone's settings.</p>
+<p><strong>Local reminders.</strong> The app can also show reminders that are scheduled on the phone itself, without anything being sent to us:</p>
+<ul>
+<li>a daily reminder for the daily question. It is <strong>off by default</strong>; you turn it on and choose the time under Settings → Notifications.</li>
+<li>after you have shared an invite: a reminder after 24 and 72 hours if your partner has not joined yet. These reminders are cancelled once you are linked.</li>
+</ul>
+<p>These reminders only appear if you have already allowed notifications. The app does not ask for notification permission for them. They are cancelled when you sign out or delete your account.</p>
 <h3>3.7 Subscriptions and purchases</h3>
-<p>Right now, all features in the app are open to everyone at no cost. The app may offer an optional Premium subscription. The following applies to purchases and subscriptions:</p>
+<p>After a 7-day free trial, some features require a Premium subscription. The following applies to purchases and subscriptions:</p>
 <ul>
 <li>Purchases are made and paid for through the App Store or Google Play. <strong>We never see card numbers or payment details.</strong></li>
 <li>We use RevenueCat to manage subscriptions. When you are signed in, the app connects to RevenueCat with your internal user ID, even if you have not bought anything, so that a purchase can be linked to the right account. If you buy, RevenueCat also receives purchase details: product, price, currency, period, store, purchase date, renewal and expiry.</li>
@@ -117,18 +125,36 @@
 <ul>
 <li>theme, language and workout profile (Female, Male or Not set)</li>
 <li>your own decision wheels</li>
-<li>your notification setting and whether you have dismissed a card</li>
+<li>your notification setting, your daily reminder choice and whether you have dismissed a card</li>
 <li>any block set if someone under 13 tried to use the app</li>
+<li><strong>the invite code from an invite link</strong> you have opened. It is kept for up to 7 days so the app can link you up when you tap &quot;Link up&quot; (you never type the code yourself), and it is deleted once you are linked.</li>
+<li>when you shared an invite (for the reminders above)</li>
+<li>when the app last asked for a rating, which days you both answered the daily question (the most recent days) and when the app first saw that you were linked (for the rating request, see 3.11)</li>
 </ul>
+<p>Measurement events that happen before you sign in (see 3.10) are also kept temporarily on your phone and sent once you sign in. They are not sent if they are more than 7 days old.</p>
 <h3>3.9 Technical information</h3>
 <p>Our servers log technical information (IP address, time and request) for operations, troubleshooting and security, for example to prevent misuse of invite codes.</p>
-<p>We do <strong>not</strong> use advertising IDs (IDFA/GAID), analytics tools or tracking across apps and websites.</p>
+<p>We do <strong>not</strong> use advertising IDs (IDFA/GAID), third-party analytics tools or tracking across apps and websites.</p>
+<p>The website us2ever.com, including the invite links (us2ever.com/get/…), is hosted on GitHub Pages. GitHub may log technical information such as your IP address and the address that was opened. The website has no analytics tools or tracking cookies.</p>
+<h3>3.10 Measuring how the app is used (first-party measurement)</h3>
+<p>To understand where new users get stuck, for example during onboarding, inviting and linking, the app records a few fixed events in our own database at Supabase. We do not use any third-party analytics tools for this.</p>
+<p>For each event we store:</p>
+<ul>
+<li>your internal user ID</li>
+<li>a fixed event name: onboarding started, onboarding completed, invite shared, invite link opened, code filled in from link, linking succeeded, linking failed, first answer to the daily question, rating request shown and daily reminder turned on</li>
+<li>if linking failed: a fixed reason, for example invalid code or network error. Reasons related to age are only stored as &quot;not eligible&quot;, so the measurement never says anything about your age.</li>
+<li>platform (iOS or Android), app version and time</li>
+</ul>
+<p>We do <strong>not</strong> store text you write, answers, photos, invite codes, IP addresses or device IDs in this measurement. There is a limit of 60 events per hour per user. Only we have access to the table. It cannot be read from the app and is not shared with anyone. The data is only used in aggregate to improve the app, never for advertising or profiling.</p>
+<p>The events are deleted automatically after <strong>180 days</strong>, and immediately if you delete your account. You can object to this measurement by writing to us (see section 8).</p>
+<h3>3.11 Ratings in the App Store and Google Play</h3>
+<p>The app may occasionally ask you to rate it, using your phone's own rating dialog (Apple App Store or Google Play). This happens at most once every 120 days, and only after a positive moment, for example when you have both answered the daily question on at least three days, or when you have been linked for at least three days and have just finished a game. It never happens in connection with purchases or payment. Apple and Google may also limit how often the dialog is shown. Your rating goes directly to Apple or Google. <strong>We do not learn whether or how you rate the app.</strong> We only record that the request was shown (see 3.10).</p>
 <h2>4. Why we process information, and legal basis</h2>
-<div class="table"><table><thead><tr><th>Purpose</th><th>Legal basis (GDPR)</th></tr></thead><tbody><tr><td>Creating and running your account, linking you and syncing what you share</td><td>Contract (Art. 6(1)(b))</td></tr><tr><td>Age limit, age-group rule for linking, 18+ limit for &quot;2Ever After Dark&quot; and correct price tier</td><td>Contract (Art. 6(1)(b)) and legitimate interest in protecting minors (Art. 6(1)(f))</td></tr><tr><td>Subscription and shared Premium, if you buy</td><td>Contract (Art. 6(1)(b))</td></tr><tr><td>Accounting for purchases</td><td>Legal obligation (Art. 6(1)(c), Norwegian Bookkeeping Act)</td></tr><tr><td>&quot;2Ever After Dark&quot; and the wish cards</td><td>Explicit consent (Art. 6(1)(a) and Art. 9(2)(a))</td></tr><tr><td>Push notifications</td><td>Consent given through your phone's permission (Art. 6(1)(a))</td></tr><tr><td>Security, abuse prevention and troubleshooting</td><td>Legitimate interest (Art. 6(1)(f))</td></tr><tr><td>Responding to enquiries</td><td>Legitimate interest (Art. 6(1)(f))</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Purpose</th><th>Legal basis (GDPR)</th></tr></thead><tbody><tr><td>Creating and running your account, linking you and syncing what you share</td><td>Contract (Art. 6(1)(b))</td></tr><tr><td>Age limit, age-group rule for linking, 18+ limit for &quot;2Ever After Dark&quot; and correct price tier</td><td>Contract (Art. 6(1)(b)) and legitimate interest in protecting minors (Art. 6(1)(f))</td></tr><tr><td>Subscription and shared Premium, if you buy</td><td>Contract (Art. 6(1)(b))</td></tr><tr><td>Accounting for purchases</td><td>Legal obligation (Art. 6(1)(c), Norwegian Bookkeeping Act)</td></tr><tr><td>&quot;2Ever After Dark&quot; and the wish cards</td><td>Explicit consent (Art. 6(1)(a) and Art. 9(2)(a))</td></tr><tr><td>Push notifications and local reminders</td><td>Consent given through your phone's permission (Art. 6(1)(a))</td></tr><tr><td>First-party measurement of onboarding, inviting and linking, and the rating request</td><td>Legitimate interest in improving the app (Art. 6(1)(f))</td></tr><tr><td>Security, abuse prevention and troubleshooting</td><td>Legitimate interest (Art. 6(1)(f))</td></tr><tr><td>Responding to enquiries</td><td>Legitimate interest (Art. 6(1)(f))</td></tr></tbody></table></div>
 <p>We do not use your data for automated decisions or profiling that have legal effects for you. The only automated decisions are the age limit, the age-group rule for linking and the 18+ limit for &quot;2Ever After Dark&quot;, all based on the date of birth you enter.</p>
 <h2>5. Who we share information with</h2>
 <p>We only share information with providers needed to run the app. They are bound by data processing agreements:</p>
-<div class="table"><table><thead><tr><th>Provider</th><th>What</th><th>Why</th></tr></thead><tbody><tr><td><strong>Supabase Inc.</strong></td><td>Database, sign-in, photo storage and server functions</td><td>Stores and syncs your data</td></tr><tr><td><strong>RevenueCat Inc.</strong></td><td>User ID, and purchase details if you buy</td><td>Manages subscriptions</td></tr><tr><td><strong>Apple</strong> (App Store, Sign in with Apple, Apple Push Notification service)</td><td>Sign-in, purchases and notifications</td><td>Sign-in, payment and notifications on iPhone</td></tr><tr><td><strong>Google</strong> (Google Play, Firebase Cloud Messaging)</td><td>Purchases and notifications on Android</td><td>Payment and notifications on Android</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Provider</th><th>What</th><th>Why</th></tr></thead><tbody><tr><td><strong>Supabase Inc.</strong></td><td>Database, sign-in, photo storage, server functions and the first-party measurement</td><td>Stores and syncs your data</td></tr><tr><td><strong>RevenueCat Inc.</strong></td><td>User ID, and purchase details if you buy</td><td>Manages subscriptions</td></tr><tr><td><strong>Apple</strong> (App Store, Sign in with Apple, Apple Push Notification service)</td><td>Sign-in, purchases, notifications and the rating dialog</td><td>Sign-in, payment, notifications and ratings on iPhone</td></tr><tr><td><strong>Google</strong> (Google Play, Firebase Cloud Messaging)</td><td>Purchases, notifications and the rating dialog on Android</td><td>Payment, notifications and ratings on Android</td></tr><tr><td><strong>GitHub Inc.</strong> (GitHub Pages)</td><td>Technical logs when the website or an invite link is opened</td><td>Hosting the website us2ever.com</td></tr></tbody></table></div>
 <p>In addition:</p>
 <ul>
 <li><strong>Your partner</strong> sees what you share in the couple, your profile (name, photo and date of birth) and any shared subscription status.</li>
@@ -141,6 +167,8 @@
 <li><strong>When you delete your account:</strong> your profile, your answers and anything else that is yours alone are deleted immediately.<ul><li>If your partner is still in the couple, they keep what you shared, for example plans, countdowns and memories. You are then no longer listed as the owner of that content.</li><li>If you are alone in the couple, the couple and all shared content are deleted, including photos.</li></ul></li>
 <li><strong>When you leave a couple without deleting your account:</strong> your partner keeps what you shared.</li>
 <li><strong>Subscriptions and purchases:</strong><ul><li>The subscription status and any requests to your partner are deleted together with your account.</li><li>A technical log of purchase events is kept for up to five years. It contains the event ID, type and user ID, but no amounts or payment details. The log prevents the same purchase from being recorded twice and is used to handle complaints.</li><li>Accounting records from Apple and Google are kept as long as the Norwegian Bookkeeping Act requires, normally five years after the end of the financial year. They do not contain your name.</li><li>If you ask, we will also delete your customer profile at RevenueCat.</li></ul></li>
+<li><strong>First-party measurement (3.10):</strong> deleted automatically after 180 days, and immediately when you delete your account.</li>
+<li><strong>Invite code from a link on your phone:</strong> deleted after 7 days or once you are linked.</li>
 <li><strong>Technical logs:</strong> deleted automatically after a short time, normally within 90 days.</li>
 <li><strong>Backups:</strong> deleted content may remain in backups for up to 30 days before it is overwritten.</li>
 </ul>
