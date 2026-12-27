@@ -38,13 +38,15 @@
 </head>
 <body>
 <main>
-<nav><a href="/">Us2Ever</a><a href="/en/privacy/" hreflang="en">English</a></nav>
+<nav><a href="/">Us2Ever</a><a href="/en/privacy" hreflang="en">English</a></nav>
 <h1>Personvernerklæring for Us2Ever</h1>
-<p><strong>Sist oppdatert: 25. desember 2026</strong></p>
+<p><strong>Sist oppdatert: 27. desember 2026</strong></p>
+<p>Gjelder fra versjon 1.0.2 av appen.</p>
 <p>Us2Ever er en app for par og nære venner. Dere deler dagens spørsmål, kalender, minner, bilder og spill med hverandre. Denne erklæringen forklarer hvilke opplysninger vi behandler, hvorfor, hvem vi deler dem med, hvor lenge vi tar vare på dem og hvilke rettigheter du har.</p>
 <p>Kort fortalt:</p>
 <ul>
 <li>Vi selger aldri opplysningene dine, viser ingen reklame og bruker ingen sporing eller analyseverktøy fra tredjeparter.</li>
+<li>Vi måler selv noen få faste steg i appen, for eksempel at oppstarten er fullført eller at en invitasjon er delt, for å gjøre appen bedre. Det skjer i vår egen database, uten tredjeparter og uten det du skriver.</li>
 <li>Det du deler i appen, ser bare du og den du er koblet sammen med.</li>
 <li>Du kan slette kontoen og dataene dine selv, direkte i appen.</li>
 </ul>
@@ -78,7 +80,7 @@
 <h3>3.3 Paret og det dere deler</h3>
 <p>Når dere er koblet sammen, lagrer vi det dere lager i appen, slik at begge får det på telefonen. Dette er:</p>
 <ul>
-<li>type relasjon (par eller venner), startdato og invitasjonskode</li>
+<li>type relasjon (par eller venner), startdato og invitasjonskode (også når den deles som invitasjonslenke)</li>
 <li>svar på dagens spørsmål, «Tenker på deg», dagens utfordring og fullførte utfordringer</li>
 <li>kalenderhendelser, nedtellinger, milepæler og merkedager</li>
 <li>minner, kollasjer og kategorier</li>
@@ -103,8 +105,14 @@
 </ul>
 <h3>3.6 Varsler</h3>
 <p>Tillater du varsler, lagrer vi en push-token for telefonen din. Den brukes bare til å sende deg varsler om det som skjer i paret, for eksempel at partneren har svart, sendt «Tenker på deg» eller startet et spill. Varslene leveres via Apple Push Notification service på iPhone og Google Firebase Cloud Messaging på Android. Du kan skru av varsler når som helst i appen under Innstillinger eller i telefonens innstillinger.</p>
+<p><strong>Lokale påminnelser.</strong> Appen kan også vise påminnelser som planlegges på selve telefonen, uten at noe sendes til oss:</p>
+<ul>
+<li>en daglig påminnelse om dagens spørsmål. Den er <strong>av som standard</strong>, og du slår den på og velger klokkeslett under Innstillinger → Varsler.</li>
+<li>etter at du har delt en invitasjon: en påminnelse etter 24 og 72 timer hvis partneren ikke har koblet seg på ennå. Påminnelsene avlyses når dere er koblet.</li>
+</ul>
+<p>Påminnelsene vises bare hvis du allerede har tillatt varsler. Appen ber ikke om varseltillatelse for dem. De avlyses når du logger ut eller sletter kontoen.</p>
 <h3>3.7 Abonnement og kjøp</h3>
-<p>Akkurat nå er alle funksjonene i appen åpne for alle uten betaling. Appen kan tilby et valgfritt Premium-abonnement. Dette gjelder for kjøp og abonnement:</p>
+<p>Etter en gratis prøveperiode på 7 dager krever noen funksjoner Premium-abonnement. Dette gjelder for kjøp og abonnement:</p>
 <ul>
 <li>Kjøp gjøres og betales gjennom App Store eller Google Play. <strong>Vi ser aldri kortnummer eller betalingsopplysninger.</strong></li>
 <li>Vi bruker RevenueCat til å administrere abonnementer. Når du er logget inn, kobles appen til RevenueCat med din interne bruker-ID, også om du ikke har kjøpt noe, slik at et kjøp kan knyttes til riktig konto. Kjøper du, får RevenueCat i tillegg opplysninger om kjøpet: produkt, pris, valuta, periode, butikk, kjøpsdato, fornyelse og utløp.</li>
@@ -117,18 +125,36 @@
 <ul>
 <li>tema, språk og treningsprofil (Kvinne, Mann eller Ikke valgt)</li>
 <li>egne beslutningshjul du lager</li>
-<li>varselinnstillingen din og om du har avvist et kort</li>
+<li>varselinnstillingen din, valget for den daglige påminnelsen og om du har avvist et kort</li>
 <li>en eventuell sperre hvis noen under 13 år har prøvd å bruke appen</li>
+<li><strong>invitasjonskoden fra en invitasjonslenke</strong> du har åpnet. Den lagres i inntil 7 dager, slik at appen kan koble dere sammen når du trykker «Koble sammen» (du skriver aldri inn koden selv), og slettes når dere er koblet.</li>
+<li>når du delte en invitasjon (for påminnelsene over)</li>
+<li>når appen sist ba om en vurdering, hvilke dager dere begge har svart på dagens spørsmål (de siste dagene) og når appen først så at dere var koblet (for vurderingsforespørselen, se 3.11)</li>
 </ul>
+<p>Målehendelser som skjer før du er logget inn (se 3.10), legges også midlertidig på telefonen og sendes når du logger inn. De sendes ikke hvis de er eldre enn 7 dager.</p>
 <h3>3.9 Tekniske opplysninger</h3>
 <p>Serverne våre logger tekniske opplysninger (IP-adresse, tidspunkt og forespørsel) for drift, feilsøking og sikkerhet, for eksempel for å hindre misbruk av invitasjonskoder.</p>
-<p>Vi bruker <strong>ikke</strong> reklame-ID (IDFA/GAID), analyseverktøy eller sporing på tvers av apper og nettsteder.</p>
+<p>Vi bruker <strong>ikke</strong> reklame-ID (IDFA/GAID), analyseverktøy fra tredjeparter eller sporing på tvers av apper og nettsteder.</p>
+<p>Nettsiden us2ever.com, også invitasjonslenkene (us2ever.com/get/…), driftes på GitHub Pages. GitHub kan logge tekniske opplysninger som IP-adresse og hvilken adresse som ble åpnet. Nettsiden har ingen analyseverktøy eller informasjonskapsler for sporing.</p>
+<h3>3.10 Måling av hvordan appen brukes (førstepartsmåling)</h3>
+<p>For å forstå hvor nye brukere stopper opp, for eksempel ved oppstart, invitasjon og kobling, registrerer appen noen få faste hendelser i vår egen database hos Supabase. Vi bruker ingen analyseverktøy fra tredjeparter til dette.</p>
+<p>For hver hendelse lagres:</p>
+<ul>
+<li>din interne bruker-ID</li>
+<li>et fast hendelsesnavn: oppstart begynt, oppstart fullført, invitasjon delt, invitasjonslenke åpnet, kode fylt inn fra lenke, kobling vellykket, kobling mislyktes, første svar på dagens spørsmål, vurderingsforespørsel vist og daglig påminnelse slått på</li>
+<li>ved mislykket kobling: en fast grunn, for eksempel ugyldig kode eller nettverksfeil. Grunner som har med alder å gjøre, lagres bare som «ikke kvalifisert», så målingen aldri sier noe om alderen din.</li>
+<li>plattform (iOS eller Android), appversjon og tidspunkt</li>
+</ul>
+<p>Vi lagrer <strong>ikke</strong> tekst du skriver, svar, bilder, invitasjonskoder, IP-adresse eller enhets-ID i målingen. Det er en grense på 60 hendelser per time per bruker. Bare vi har tilgang til tabellen. Den kan ikke leses fra appen, og den deles ikke med andre. Opplysningene brukes bare samlet, til å forbedre appen, og aldri til reklame eller profilering.</p>
+<p>Hendelsene slettes automatisk etter <strong>180 dager</strong>, og straks hvis du sletter kontoen. Du kan protestere mot målingen ved å skrive til oss (se punkt 8).</p>
+<h3>3.11 Vurdering i App Store og Google Play</h3>
+<p>Appen kan av og til be deg om å vurdere den, med telefonens egen vurderingsdialog (Apple App Store eller Google Play). Det skjer høyst én gang per 120 dager, og bare etter et positivt øyeblikk, for eksempel når dere begge har svart på dagens spørsmål på minst tre dager, eller når dere har vært koblet i minst tre dager og nettopp har fullført et spill. Det skjer aldri i forbindelse med kjøp eller betaling. Apple og Google kan selv begrense hvor ofte dialogen vises. Vurderingen gis direkte til Apple eller Google. <strong>Vi får ikke vite om eller hvordan du vurderer appen.</strong> Vi registrerer bare at forespørselen ble vist (se 3.10).</p>
 <h2>4. Hvorfor vi behandler opplysningene, og rettslig grunnlag</h2>
-<div class="table"><table><thead><tr><th>Formål</th><th>Rettslig grunnlag (GDPR)</th></tr></thead><tbody><tr><td>Lage og drive kontoen, koble dere sammen og synkronisere det dere deler</td><td>Avtale (art. 6 nr. 1 b)</td></tr><tr><td>Aldersgrense, aldersgrupperegel for kobling, 18-årsgrense for «2Ever After Dark» og riktig pristype</td><td>Avtale (art. 6 nr. 1 b) og berettiget interesse i å beskytte mindreårige (art. 6 nr. 1 f)</td></tr><tr><td>Abonnement og delt Premium, hvis du kjøper</td><td>Avtale (art. 6 nr. 1 b)</td></tr><tr><td>Regnskap for kjøp</td><td>Rettslig forpliktelse (art. 6 nr. 1 c, bokføringsloven)</td></tr><tr><td>«2Ever After Dark» og ønskekortene</td><td>Uttrykkelig samtykke (art. 6 nr. 1 a og art. 9 nr. 2 a)</td></tr><tr><td>Push-varsler</td><td>Samtykke gitt i telefonens tillatelse (art. 6 nr. 1 a)</td></tr><tr><td>Sikkerhet, misbruksvern og feilsøking</td><td>Berettiget interesse (art. 6 nr. 1 f)</td></tr><tr><td>Svare på henvendelser</td><td>Berettiget interesse (art. 6 nr. 1 f)</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Formål</th><th>Rettslig grunnlag (GDPR)</th></tr></thead><tbody><tr><td>Lage og drive kontoen, koble dere sammen og synkronisere det dere deler</td><td>Avtale (art. 6 nr. 1 b)</td></tr><tr><td>Aldersgrense, aldersgrupperegel for kobling, 18-årsgrense for «2Ever After Dark» og riktig pristype</td><td>Avtale (art. 6 nr. 1 b) og berettiget interesse i å beskytte mindreårige (art. 6 nr. 1 f)</td></tr><tr><td>Abonnement og delt Premium, hvis du kjøper</td><td>Avtale (art. 6 nr. 1 b)</td></tr><tr><td>Regnskap for kjøp</td><td>Rettslig forpliktelse (art. 6 nr. 1 c, bokføringsloven)</td></tr><tr><td>«2Ever After Dark» og ønskekortene</td><td>Uttrykkelig samtykke (art. 6 nr. 1 a og art. 9 nr. 2 a)</td></tr><tr><td>Push-varsler og lokale påminnelser</td><td>Samtykke gitt i telefonens tillatelse (art. 6 nr. 1 a)</td></tr><tr><td>Førstepartsmåling av oppstart, invitasjon og kobling, og vurderingsforespørselen</td><td>Berettiget interesse i å forbedre appen (art. 6 nr. 1 f)</td></tr><tr><td>Sikkerhet, misbruksvern og feilsøking</td><td>Berettiget interesse (art. 6 nr. 1 f)</td></tr><tr><td>Svare på henvendelser</td><td>Berettiget interesse (art. 6 nr. 1 f)</td></tr></tbody></table></div>
 <p>Vi bruker ikke opplysningene dine til automatiserte avgjørelser eller profilering som har rettslig virkning for deg. De eneste automatiske avgjørelsene er aldersgrensen, aldersgrupperegelen for kobling og 18-årsgrensen for «2Ever After Dark», som alle bygger på fødselsdatoen du oppgir.</p>
 <h2>5. Hvem vi deler opplysninger med</h2>
 <p>Vi deler bare opplysninger med leverandører som trengs for å drive appen. De er bundet av databehandleravtaler:</p>
-<div class="table"><table><thead><tr><th>Leverandør</th><th>Hva</th><th>Hvorfor</th></tr></thead><tbody><tr><td><strong>Supabase Inc.</strong></td><td>Database, innlogging, bildelagring og serverfunksjoner</td><td>Lagrer og synkroniserer dataene deres</td></tr><tr><td><strong>RevenueCat Inc.</strong></td><td>Bruker-ID, og kjøpsopplysninger hvis du kjøper</td><td>Administrerer abonnementer</td></tr><tr><td><strong>Apple</strong> (App Store, Sign in with Apple, Apple Push Notification service)</td><td>Innlogging, kjøp og varsler</td><td>Innlogging, betaling og varsler på iPhone</td></tr><tr><td><strong>Google</strong> (Google Play, Firebase Cloud Messaging)</td><td>Kjøp og varsler på Android</td><td>Betaling og varsler på Android</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Leverandør</th><th>Hva</th><th>Hvorfor</th></tr></thead><tbody><tr><td><strong>Supabase Inc.</strong></td><td>Database, innlogging, bildelagring, serverfunksjoner og førstepartsmålingen</td><td>Lagrer og synkroniserer dataene deres</td></tr><tr><td><strong>RevenueCat Inc.</strong></td><td>Bruker-ID, og kjøpsopplysninger hvis du kjøper</td><td>Administrerer abonnementer</td></tr><tr><td><strong>Apple</strong> (App Store, Sign in with Apple, Apple Push Notification service)</td><td>Innlogging, kjøp, varsler og vurderingsdialogen</td><td>Innlogging, betaling, varsler og vurderinger på iPhone</td></tr><tr><td><strong>Google</strong> (Google Play, Firebase Cloud Messaging)</td><td>Kjøp, varsler og vurderingsdialogen på Android</td><td>Betaling, varsler og vurderinger på Android</td></tr><tr><td><strong>GitHub Inc.</strong> (GitHub Pages)</td><td>Tekniske logger når nettsiden eller en invitasjonslenke åpnes</td><td>Drift av nettsiden us2ever.com</td></tr></tbody></table></div>
 <p>I tillegg gjelder dette:</p>
 <ul>
 <li><strong>Partneren din</strong> ser det dere deler i paret, profilen din (navn, bilde og fødselsdato) og eventuell felles abonnementsstatus.</li>
@@ -141,6 +167,8 @@
 <li><strong>Når du sletter kontoen:</strong> profilen, svarene dine og annet som bare er ditt, slettes straks.<ul><li>Er partneren din fortsatt i paret, beholder hen det dere har delt, for eksempel planer, nedtellinger og minner. Du står da ikke lenger som eier av innholdet.</li><li>Er du alene i paret, slettes paret og alt delt innhold, også bildene.</li></ul></li>
 <li><strong>Når du forlater et par uten å slette kontoen:</strong> partneren beholder det dere har delt.</li>
 <li><strong>Abonnement og kjøp:</strong><ul><li>Abonnementsstatusen og eventuelle forespørsler til partneren slettes sammen med kontoen.</li><li>En teknisk logg over kjøpshendelser lagres i inntil fem år. Den inneholder hendelses-ID, type og bruker-ID, men ikke beløp eller betalingsopplysninger. Loggen hindrer at samme kjøp registreres to ganger, og brukes til å håndtere klager.</li><li>Regnskapsbilag fra Apple og Google oppbevares så lenge bokføringsloven krever det, normalt fem år etter regnskapsårets slutt. De inneholder ikke navnet ditt.</li><li>Ber du om det, sletter vi også kundeprofilen din hos RevenueCat.</li></ul></li>
+<li><strong>Førstepartsmåling (3.10):</strong> slettes automatisk etter 180 dager, og straks når du sletter kontoen.</li>
+<li><strong>Invitasjonskode fra lenke på telefonen:</strong> slettes etter 7 dager eller når dere er koblet.</li>
 <li><strong>Tekniske logger:</strong> slettes automatisk etter kort tid, normalt innen 90 dager.</li>
 <li><strong>Sikkerhetskopier:</strong> slettet innhold kan ligge i sikkerhetskopier i inntil 30 dager før det overskrives.</li>
 </ul>
